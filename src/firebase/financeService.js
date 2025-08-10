@@ -20,11 +20,24 @@ import { db } from './config';
  */
 export const addFinancialEntry = async (entryData) => {
   try {
+    // Format the date field if it's a string
+    let formattedData = { ...entryData };
+    
+    // Ensure amount is a number
+    if (typeof formattedData.amount === 'string') {
+      formattedData.amount = Number(formattedData.amount);
+    }
+    
+    // Ensure date is stored correctly
+    if (typeof formattedData.date === 'string') {
+      formattedData.date = new Date(formattedData.date);
+    }
+    
     const docRef = await addDoc(collection(db, 'financials'), {
-      ...entryData,
+      ...formattedData,
       createdAt: serverTimestamp()
     });
-    return { id: docRef.id, ...entryData };
+    return { id: docRef.id, ...formattedData };
   } catch (error) {
     console.error('Error adding financial entry:', error);
     throw error;
@@ -36,7 +49,7 @@ export const addFinancialEntry = async (entryData) => {
  */
 export const getFinancialEntries = async (filters = {}, pageSize = 50, lastDoc = null) => {
   try {
-    let q = collection(db, 'financials');
+    let collectionRef = collection(db, 'financials');
     const queryConstraints = [];
     
     // Add filters
@@ -57,7 +70,7 @@ export const getFinancialEntries = async (filters = {}, pageSize = 50, lastDoc =
     queryConstraints.push(orderBy('date', 'desc'));
     
     // Create the query with all constraints
-    q = query(db, 'financials', ...queryConstraints);
+    let q = query(collectionRef, ...queryConstraints);
     
     // Add pagination if needed
     if (lastDoc) {
@@ -90,12 +103,25 @@ export const getFinancialEntries = async (filters = {}, pageSize = 50, lastDoc =
  */
 export const updateFinancialEntry = async (id, data) => {
   try {
+    // Format the data correctly
+    let formattedData = { ...data };
+    
+    // Ensure amount is a number
+    if (typeof formattedData.amount === 'string') {
+      formattedData.amount = Number(formattedData.amount);
+    }
+    
+    // Ensure date is stored correctly
+    if (typeof formattedData.date === 'string') {
+      formattedData.date = new Date(formattedData.date);
+    }
+    
     const entryRef = doc(db, 'financials', id);
     await updateDoc(entryRef, {
-      ...data,
+      ...formattedData,
       updatedAt: serverTimestamp()
     });
-    return { id, ...data };
+    return { id, ...formattedData };
   } catch (error) {
     console.error('Error updating financial entry:', error);
     throw error;
@@ -107,7 +133,8 @@ export const updateFinancialEntry = async (id, data) => {
  */
 export const deleteFinancialEntry = async (id) => {
   try {
-    await deleteDoc(doc(db, 'financials', id));
+    const entryRef = doc(db, 'financials', id);
+    await deleteDoc(entryRef);
     return { success: true, id };
   } catch (error) {
     console.error('Error deleting financial entry:', error);

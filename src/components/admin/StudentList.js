@@ -133,7 +133,7 @@ const StudentList = () => {
                     {officerData[student.addedBy] || 'Unknown'}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    ${student.paymentAmount?.toLocaleString() || 0}
+                    ₹{student.paymentAmount?.toLocaleString() || 0}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${

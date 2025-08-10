@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { 
   FaChartBar, FaUsers, FaUserTie, FaUserPlus, FaSignOutAlt, 
-  FaCog, FaBars, FaTimes, FaChevronLeft, FaChevronRight 
+  FaCog, FaBars, FaTimes, FaChevronLeft, FaChevronRight, FaMoneyBillWave 
 } from 'react-icons/fa';
 
 const Sidebar = () => {
@@ -109,6 +109,12 @@ const Sidebar = () => {
                   <NavLink to="/admin/students" className={navLinkClass}>
                     <FaUsers className={`${collapsed ? '' : 'mr-3'}`} />
                     {!collapsed && <span>Students</span>}
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink to="/admin/finance" className={navLinkClass}>
+                    <FaMoneyBillWave className={`${collapsed ? '' : 'mr-3'}`} />
+                    {!collapsed && <span>Finance</span>}
                   </NavLink>
                 </li>
                 <li>

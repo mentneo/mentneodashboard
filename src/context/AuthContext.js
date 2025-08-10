@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { 
   onAuthStateChanged, 
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  updateProfile
 } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase/config';
@@ -24,6 +25,10 @@ export function AuthProvider({ children }) {
 
   function logout() {
     return signOut(auth);
+  }
+
+  function updateUserProfile(profileData) {
+    return updateProfile(currentUser, profileData);
   }
 
   useEffect(() => {
@@ -51,6 +56,7 @@ export function AuthProvider({ children }) {
     userRole,
     login,
     logout,
+    updateUserProfile,
     isAdmin: userRole === 'admin',
     isOfficer: userRole === 'officer'
   };

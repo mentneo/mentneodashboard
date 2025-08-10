@@ -7,7 +7,8 @@ import {
   PieChart, Pie, Cell, LineChart, Line, AreaChart, Area
 } from 'recharts';
 import { FaUserGraduate, FaChartLine, FaMoneyBillWave, 
-  FaUserTie, FaCalendarAlt, FaInfoCircle } from 'react-icons/fa';
+  FaUserTie, FaCalendarAlt, FaInfoCircle, FaArrowRight } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 // Format date function to replace date-fns dependency
 const formatDate = (date) => {
@@ -148,9 +149,9 @@ const AdminDashboard = () => {
 
   // Format currency
   const formatCurrency = (value) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(value);
@@ -219,6 +220,12 @@ const AdminDashboard = () => {
                 <span>+12% from last month</span>
               </span>
             </div>
+            <Link to="/admin/finance" className={`flex items-center justify-end mt-3 text-xs ${
+              darkMode ? 'text-blue-300 hover:text-blue-200' : 'text-blue-600 hover:text-blue-700'
+            }`}>
+              <span className="mr-1">View detailed finances</span>
+              <FaArrowRight size={10} />
+            </Link>
           </div>
         </div>
 

@@ -117,7 +117,7 @@ const OfficerDashboard = () => {
           </div>
           <div>
             <h3 className="text-gray-500 text-sm font-medium">Total Revenue</h3>
-            <p className="text-2xl font-bold">${stats.totalRevenue.toLocaleString()}</p>
+            <p className="text-2xl font-bold">₹{stats.totalRevenue.toLocaleString()}</p>
           </div>
         </div>
         
@@ -127,7 +127,7 @@ const OfficerDashboard = () => {
           </div>
           <div>
             <h3 className="text-gray-500 text-sm font-medium">Pending Payments</h3>
-            <p className="text-2xl font-bold">${stats.pendingPayments.toLocaleString()}</p>
+            <p className="text-2xl font-bold">₹{stats.pendingPayments.toLocaleString()}</p>
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@ const OfficerDashboard = () => {
                       'N/A'}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    ${student.paymentAmount?.toLocaleString() || 0}
+                    ₹{student.paymentAmount?.toLocaleString() || 0}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
